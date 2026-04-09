@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #4facfe);
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        button {
+            padding: 10px;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .remove {
+            background: red;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Bem-vindo, {{ request.user.username }}</h2>
+    <p>Email: {{ request.user.email }}</p>
+    <p>ID: {{ request.user.id }}</p>
+
+    <hr>
+
+    <h3>Adicionar Produto</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="nome" placeholder="Nome do produto" required>
+        <input type="number" name="quantidade" placeholder="Quantidade" required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <hr>
+
+    <h3>Lista de Produtos</h3>
+
+    <ul>
+        {% for produto in produtos %}
+            <li>
+                {{ produto.nome }} (x{{ produto.quantidade }})
+                
+                <a href="{% url 'deletar_produto' produto.id %}">
+                    <button class="remove">Remover</button>
+                </a>
+            </li>
+        {% empty %}
+            <p>Nenhum produto ainda.</p>
+        {% endfor %}
+    </ul>
+</div>
+<a href="{% url 'logout' %}">
+    <button style="
+        width: auto; 
+        position: fixed;
+        top: 870px;
+        right: 20px;
+        background-color: red;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 5px;
+    ">
+        Sair
+    </button>
+</a>
+</body>
+</html>
